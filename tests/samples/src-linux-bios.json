@@ -1,0 +1,74 @@
+{
+ "virtualMachines": [
+  {
+   "config": {
+    "name": "sample-linux-bios",
+    "uuid": "42000000-0000-0000-0000-000000000001",
+    "changeVersion": "2026-12-01T00:00:00.000000Z",
+    "guestId": "ubuntu64Guest",
+    "firmware": "bios",
+    "template": false,
+    "bootOptions": {
+     "efiSecureBootEnabled": false
+    },
+    "hardware": {
+     "numCPU": 1,
+     "numCoresPerSocket": 1,
+     "memoryMB": 1024,
+     "device": [
+      {
+       "_typeName": "VirtualController",
+       "key": 1000,
+       "deviceInfo": {
+        "label": "SCSI controller 0"
+       },
+       "busNumber": 0
+      },
+      {
+       "_typeName": "VirtualDisk",
+       "key": 2000,
+       "deviceInfo": {
+        "label": "Hard disk 1"
+       },
+       "controllerKey": 1000,
+       "unitNumber": 0,
+       "capacityInBytes": 10737418240,
+       "backing": {
+        "diskMode": "persistent",
+        "sharing": "sharingNone",
+        "fileName": "[datastore-example] x/x.vmdk"
+       }
+      },
+      {
+       "_typeName": "VirtualVmxnet3",
+       "key": 4000,
+       "deviceInfo": {
+        "label": "Network adapter 1"
+       },
+       "macAddress": "00:50:56:00:00:01",
+       "connectable": {
+        "startConnected": true
+       },
+       "backing": {
+        "deviceName": "VM Network"
+       }
+      }
+     ]
+    }
+   },
+   "runtime": {
+    "powerState": "poweredOff",
+    "connectionState": "connected",
+    "consolidationNeeded": false
+   },
+   "summary": {
+    "config": {
+     "tpmPresent": false
+    },
+    "storage": {
+     "committed": 3221225472
+    }
+   }
+  }
+ ]
+}

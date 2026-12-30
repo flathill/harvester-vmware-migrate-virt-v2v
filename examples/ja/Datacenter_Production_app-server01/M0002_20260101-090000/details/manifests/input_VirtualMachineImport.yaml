@@ -1,0 +1,18 @@
+apiVersion: migration.harvesterhci.io/v1beta1
+kind: VirtualMachineImport
+metadata:
+  name: app-server01
+  namespace: example-ns
+spec:
+  virtualMachineName: app-server01
+  folder: Production
+  storageClass: harvester-longhorn
+  networkMapping:
+  - sourceNetwork: VM Network
+    destinationNetwork: example-ns/example-lan
+    networkInterfaceModel: virtio
+  - sourceNetwork: dv-example-net2
+    destinationNetwork: example-ns/example-net2
+    networkInterfaceModel: virtio
+status:
+  importedVirtualMachineName: app-server01

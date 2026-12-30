@@ -1,0 +1,75 @@
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: app-server01
+  namespace: example-ns
+  annotations:
+    harvesterhci.io/volumeClaimTemplates: '[{"metadata":{"name":"app-server01-disk0"},"spec":{"accessModes":["ReadWriteMany"],"volumeMode":"Block","storageClassName":"harvester-longhorn","resources":{"requests":{"storage":"42949672960"}}}},{"metadata":{"name":"app-server01-disk1"},"spec":{"accessModes":["ReadWriteMany"],"volumeMode":"Block","storageClassName":"harvester-longhorn","resources":{"requests":{"storage":"21474836480"}}}},{"metadata":{"name":"app-server01-disk2"},"spec":{"accessModes":["ReadWriteMany"],"volumeMode":"Block","storageClassName":"harvester-longhorn","resources":{"requests":{"storage":"5905580032"}}}}]'
+spec:
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      labels:
+        harvesterhci.io/vmName: app-server01
+    spec:
+      domain:
+        cpu:
+          cores: 4
+          sockets: 1
+          threads: 1
+        devices:
+          interfaces:
+          - bridge: {}
+            macAddress: 00:50:56:00:00:11
+            model: virtio
+            name: nic-0
+          - bridge: {}
+            macAddress: 00:50:56:00:00:12
+            model: virtio
+            name: nic-1
+          disks:
+          - disk:
+              bus: virtio
+            name: disk-0
+            bootOrder: 1
+          - disk:
+              bus: virtio
+            name: disk-1
+            bootOrder: 2
+          - disk:
+              bus: virtio
+            name: disk-2
+            bootOrder: 3
+        features:
+          acpi:
+            enabled: true
+          smm:
+            enabled: true
+        firmware:
+          bootloader:
+            efi:
+              secureBoot: true
+        memory:
+          guest: 8192Mi
+        resources:
+          limits:
+            cpu: '4'
+            memory: 8192Mi
+      evictionStrategy: LiveMigrateIfPossible
+      networks:
+      - multus:
+          networkName: example-ns/example-lan
+        name: nic-0
+      - multus:
+          networkName: example-ns/example-net2
+        name: nic-1
+      volumes:
+      - name: disk-0
+        persistentVolumeClaim:
+          claimName: app-server01-disk0
+      - name: disk-1
+        persistentVolumeClaim:
+          claimName: app-server01-disk1
+      - name: disk-2
+        persistentVolumeClaim:
+          claimName: app-server01-disk2

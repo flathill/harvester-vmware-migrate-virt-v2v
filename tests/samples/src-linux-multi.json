@@ -1,0 +1,136 @@
+{
+ "virtualMachines": [
+  {
+   "config": {
+    "name": "Sample_Linux_Multi",
+    "uuid": "42000000-0000-0000-0000-000000000002",
+    "changeVersion": "2026-12-01T00:00:00.000000Z",
+    "guestId": "sles15_64Guest",
+    "firmware": "efi",
+    "template": false,
+    "bootOptions": {
+     "efiSecureBootEnabled": true
+    },
+    "hardware": {
+     "numCPU": 4,
+     "numCoresPerSocket": 2,
+     "memoryMB": 8192,
+     "device": [
+      {
+       "_typeName": "VirtualController",
+       "key": 1001,
+       "deviceInfo": {
+        "label": "SCSI controller 1"
+       },
+       "busNumber": 1
+      },
+      {
+       "_typeName": "VirtualController",
+       "key": 1000,
+       "deviceInfo": {
+        "label": "SCSI controller 0"
+       },
+       "busNumber": 0
+      },
+      {
+       "_typeName": "VirtualController",
+       "key": 31000,
+       "deviceInfo": {
+        "label": "NVME controller 0"
+       },
+       "busNumber": 0
+      },
+      {
+       "_typeName": "VirtualDisk",
+       "key": 2016,
+       "deviceInfo": {
+        "label": "Hard disk 2"
+       },
+       "controllerKey": 1001,
+       "unitNumber": 0,
+       "capacityInBytes": 21474836480,
+       "backing": {
+        "diskMode": "persistent",
+        "sharing": "sharingNone",
+        "fileName": "[datastore-example] x/x.vmdk"
+       }
+      },
+      {
+       "_typeName": "VirtualDisk",
+       "key": 32000,
+       "deviceInfo": {
+        "label": "Hard disk 3"
+       },
+       "controllerKey": 31000,
+       "unitNumber": 0,
+       "capacityInBytes": 5905580032,
+       "backing": {
+        "diskMode": "persistent",
+        "sharing": "sharingNone",
+        "fileName": "[datastore-example] x/x.vmdk"
+       }
+      },
+      {
+       "_typeName": "VirtualDisk",
+       "key": 2000,
+       "deviceInfo": {
+        "label": "Hard disk 1"
+       },
+       "controllerKey": 1000,
+       "unitNumber": 0,
+       "capacityInBytes": 42949672960,
+       "backing": {
+        "diskMode": "persistent",
+        "sharing": "sharingNone",
+        "fileName": "[datastore-example] x/x.vmdk"
+       }
+      },
+      {
+       "_typeName": "VirtualVmxnet3",
+       "key": 4000,
+       "deviceInfo": {
+        "label": "Network adapter 1"
+       },
+       "macAddress": "00:50:56:00:00:11",
+       "connectable": {
+        "startConnected": true
+       },
+       "backing": {
+        "deviceName": "VM Network"
+       }
+      },
+      {
+       "_typeName": "VirtualVmxnet3",
+       "key": 4001,
+       "deviceInfo": {
+        "label": "Network adapter 2"
+       },
+       "macAddress": "00:50:56:00:00:12",
+       "connectable": {
+        "startConnected": true
+       },
+       "backing": {
+        "port": {
+         "portgroupKey": "dvportgroup-101"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "runtime": {
+    "powerState": "poweredOff",
+    "connectionState": "connected",
+    "consolidationNeeded": false
+   },
+   "summary": {
+    "config": {
+     "tpmPresent": false
+    },
+    "storage": {
+     "committed": 21474836480
+    }
+   }
+  }
+ ]
+}

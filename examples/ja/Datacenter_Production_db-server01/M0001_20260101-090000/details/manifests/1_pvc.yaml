@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: db-server01-disk0
+  namespace: example-ns
+spec:
+  accessModes:
+  - ReadWriteMany
+  volumeMode: Block
+  storageClassName: harvester-longhorn
+  resources:
+    requests:
+      storage: '10737418240'

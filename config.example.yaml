@@ -1,0 +1,39 @@
+# Described in: "Changing settings" in docs/en/guide.md. All documents: README.md
+# Sample settings file for vm-migrate. The setup program normally creates this file, so you rarely need to write it by hand.
+# Copy it under another name and replace every <...> with your own value. The tool does not start while a placeholder remains.
+# Do not write the vCenter password in this file. Enter it on the screen or pass it in the GOVC_PASSWORD environment variable.
+
+language: en                               # Language of the screen, logs, and Excel files: en (English) or ja (Japanese).
+
+# --- Destination
+kubeconfig: <path to the kubeconfig>       # The tool never displays or stores its contents.
+kubeContext: <context name>                # Required. Prevents connecting to the wrong cluster.
+namespace: <destination namespace>         # Create it beforehand.
+storageClass: <StorageClass name>          # Initial default on the screen. Image-only classes such as longhorn-image-... cannot be used.
+accessMode: ReadWriteMany                  # Required for live migration.
+networks: {}                               # Used only on the command line. On the screen, networks are chosen for each migration.
+#  <source port group>: <namespace>/<network name>
+
+# --- Source
+vcenterUrl: ""                             # IP address or FQDN of vCenter. Initial default on the screen.
+vcenterUser: ""                            # vCenter user name. Initial default on the screen.
+vcenterInsecure: false                     # true disables certificate verification. Use it for self-signed certificates.
+stopWaitTimeoutMinutes: 720                # Maximum time to wait for the source VM to be shut down. The migration fails when it is exceeded.
+
+# --- OVA storage
+ovaDir: <OVA folder>                       # Path on the server that runs the tool. It must be the same location as nfsServer and nfsPath.
+workDir: <export work area>                # Together with ovaDir, it needs free space of about twice the used disk space.
+nfsServer: <NFS server address>            # Must be reachable from the destination nodes.
+nfsPath: <NFS export path>
+
+# --- Conversion
+v2vImage: quay.io/kubev2v/forklift-virt-v2v@sha256:283b66235edc3b3d0cfefa00941c35f4bca4704c24329e663fd081c770fa9d26   # virt-v2v 2.7.1, pinned by digest. A tag alone is not accepted.
+convertTimeoutMinutes: 240                 # The migration fails when this is exceeded.
+bootTimeoutMinutes: 15
+
+# --- Windows
+windowsStaticIPs: {}                       # Static IP addresses of Windows VMs. They are lost after the migration unless specified here.
+#  "00:50:56:00:00:01": {ip: 192.0.2.10, prefix: 24, gateway: 192.0.2.1, dns: [192.0.2.53]}   # gateway and dns are optional.
+
+# --- Records
+stateDir: <record folder>                  # Records, logs and manifests of each migration. They contain host names and MAC addresses.

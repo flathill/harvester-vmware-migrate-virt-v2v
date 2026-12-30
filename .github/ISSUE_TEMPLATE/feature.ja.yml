@@ -1,0 +1,24 @@
+name: 機能の提案
+description: 機能の追加、対応環境の追加、ドキュメントの改善を提案します
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **IP アドレス、ホスト名、VM 名、ユーザー名は記載しないでください。** 設計方針は、[コントリビューションガイド](../blob/HEAD/CONTRIBUTING.ja.md)を参照してください。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 解決する課題
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案内容
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 対象の環境
+      description: 該当する場合は、Harvester と vCenter のバージョン、ストレージ、ゲスト OS を記載してください。

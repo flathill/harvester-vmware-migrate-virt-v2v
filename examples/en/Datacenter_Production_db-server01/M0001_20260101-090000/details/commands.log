@@ -1,0 +1,29 @@
+2026-12-30T20:55:10  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/db-server01
+2026-12-30T20:55:10  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get settings.harvesterhci.io server-version --ignore-not-found -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get namespace example-ns --ignore-not-found -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get storageclass -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get network-attachment-definitions.k8s.cni.cncf.io example-lan --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get nodes -l network.harvesterhci.io/mgmt=true -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get persistentvolumeclaim db-server01-disk0 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get pod db-server01-v2v --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get pod db-server01-vmspec --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get virtualmachines.kubevirt.io -A -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl create -f - -o json (Pod db-server01-vmspec)
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get pod db-server01-vmspec --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl exec -i db-server01-vmspec -n example-ns -- /tmp/harvester-vmspec
+2026-12-30T20:55:10  Succeeded     0 s  kubectl delete pod db-server01-vmspec -n example-ns --ignore-not-found --grace-period=1
+2026-12-30T20:55:10  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/db-server01
+2026-12-30T20:55:10  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:10  Started           govc export.ovf -sha 256 -name db-server01 -vm /Datacenter/vm/Production/db-server01 D:\migration\work\db-server01
+2026-12-30T20:55:10  Succeeded     0 s  govc export.ovf -sha 256 -name db-server01 -vm /Datacenter/vm/Production/db-server01 D:\migration\work\db-server01
+2026-12-30T20:55:10  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/db-server01
+2026-12-30T20:55:10  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:10  Started           tar -C D:\migration\work\db-server01\db-server01 -cf D:\migration\db-server01.ova.partial db-server01.ovf db-server01.mf db-server01-disk-0.vmdk
+2026-12-30T20:55:10  Succeeded     0 s  tar -C D:\migration\work\db-server01\db-server01 -cf D:\migration\db-server01.ova.partial db-server01.ovf db-server01.mf db-server01-disk-0.vmdk
+2026-12-30T20:55:10  Succeeded     0 s  kubectl create -f - -o json (PersistentVolumeClaim db-server01-disk0)
+2026-12-30T20:55:10  Succeeded     0 s  kubectl create -f - -o json (Pod db-server01-v2v)
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get pod db-server01-v2v --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:10  Succeeded     0 s  kubectl logs db-server01-v2v -n example-ns
+2026-12-30T20:55:10  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/db-server01
+2026-12-30T20:55:10  Succeeded     0 s  kubectl get pods,persistentvolumeclaims,virtualmachines.kubevirt.io -n example-ns -o json

@@ -1,0 +1,21 @@
+# 自動テスト専用の設定（値はすべて架空）
+language: ja
+kubeconfig: /nonexistent/kubeconfig
+kubeContext: example-context
+namespace: example-ns
+storageClass: example-sc
+accessMode: ReadWriteMany
+requiredNodeLabel: network.harvesterhci.io/mgmt
+networks:
+  VM Network: example-ns/example-lan
+  dv-example-net2: example-ns/example-net2
+ovaDir: /nonexistent/ova
+workDir: /nonexistent/work
+nfsServer: 192.0.2.5
+nfsPath: /example/ova
+v2vImage: registry.example/virt-v2v:test
+convertTimeoutMinutes: 240
+bootTimeoutMinutes: 15
+windowsStaticIPs:
+  "00:50:56:00:00:21": {ip: 192.0.2.10, prefix: 24, gateway: 192.0.2.1, dns: [192.0.2.53]}
+stateDir: /tmp/vm_migrate_test

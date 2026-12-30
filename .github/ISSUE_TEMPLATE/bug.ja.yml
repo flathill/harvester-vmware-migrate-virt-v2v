@@ -1,0 +1,46 @@
+name: 不具合の報告
+description: 移行の失敗、画面の表示の問題などを報告します
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **IP アドレス、ホスト名、VM 名、ユーザー名、パスワード、kubeconfig は記載しないでください。** ログを添付する前に、`192.0.2.10` や `vm-a` などに置き換えてください。
+  - type: input
+    id: version
+    attributes:
+      label: 移行ツールのバージョン
+      placeholder: v0.10.0
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 環境
+      description: Harvester と vCenter のバージョン、移行先のストレージ、ゲスト OS を記載してください。
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: 停止した工程
+      placeholder: 6/9 virt-v2v 変換
+  - type: textarea
+    id: what
+    attributes:
+      label: 発生事象
+      description: 画面の「発生事象」の内容を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: ログ
+      description: 「3_run.log」と「details」フォルダの「conversion.log」から該当箇所を抜粋し、マスキングして記載してください。
+      render: text
+  - type: checkboxes
+    id: masked
+    attributes:
+      label: 確認
+      options:
+        - label: IP アドレス、ホスト名、VM 名、資格情報を削除しました。
+          required: true

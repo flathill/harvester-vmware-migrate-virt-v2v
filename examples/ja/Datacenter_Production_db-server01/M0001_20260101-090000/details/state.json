@@ -1,0 +1,110 @@
+{
+ "id": "M0001",
+ "tool": "vm-migrate v0.10.0",
+ "vcenter": "vcenter.example.com",
+ "srcId": "42000000-0000-0000-0000-00000000db01",
+ "vm": "db-server01",
+ "path": "/Datacenter/vm/Production/db-server01",
+ "name": "db-server01",
+ "started": "2026-12-30T20:55:13",
+ "stages": {
+  "read": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:13",
+   "seconds": 0
+  },
+  "shutdown": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:13",
+   "seconds": 0
+  },
+  "export": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:13",
+   "seconds": 0
+  },
+  "ova": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:13",
+   "seconds": 0
+  },
+  "pvc": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:13",
+   "seconds": 0
+  },
+  "convert": {
+   "status": "failed",
+   "time": "2026-12-30T20:55:13",
+   "reason": {
+    "text": [
+     [
+      "An error occurred while converting the disks\n",
+      {}
+     ],
+     "virt-v2v: error: sample\nV2V_RC=1"
+    ]
+   },
+   "seconds": 0
+  }
+ },
+ "files": [
+  {
+   "what": {
+    "text": [
+     [
+      "Exported data",
+      {}
+     ]
+    ]
+   },
+   "path": "D:\\migration\\work\\db-server01"
+  },
+  {
+   "what": {
+    "text": [
+     [
+      "Incomplete OVA",
+      {}
+     ]
+    ]
+   },
+   "path": "D:\\migration\\db-server01.ova.partial"
+  },
+  {
+   "what": "OVA",
+   "path": "D:\\migration\\db-server01.ova"
+  }
+ ],
+ "objects": [
+  {
+   "kind": "Pod",
+   "name": "db-server01-vmspec",
+   "uid": "u11"
+  },
+  {
+   "kind": "PersistentVolumeClaim",
+   "name": "db-server01-disk0",
+   "uid": "u12"
+  },
+  {
+   "kind": "Pod",
+   "name": "db-server01-v2v",
+   "uid": "u13"
+  }
+ ],
+ "vmCreated": false,
+ "reserve": 3382286745,
+ "target": {
+  "kubeContext": "example-context",
+  "namespace": "example-ns",
+  "storageClass": "harvester-longhorn",
+  "ovaDir": "D:\\migration",
+  "workDir": "D:\\migration\\work"
+ },
+ "networks": {
+  "VM Network": "example-ns/example-lan"
+ },
+ "ovaBytes": 4608,
+ "ended": "2026-12-30T20:55:13"
+}

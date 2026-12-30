@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: db-server01-v2v
+  namespace: example-ns
+spec:
+  restartPolicy: Never
+  nodeSelector:
+    kubevirt.io/schedulable: 'true'
+  containers:
+  - name: virt-v2v
+    image: quay.io/kubev2v/forklift-virt-v2v@sha256:283b66235edc3b3d0cfefa00941c35f4bca4704c24329e663fd081c770fa9d26
+    securityContext:
+      privileged: true
+    resources:
+      requests:
+        cpu: '1'
+        memory: 1Gi
+        devices.kubevirt.io/kvm: '1'
+      limits:
+        cpu: '4'
+        memory: 8Gi
+        devices.kubevirt.io/kvm: '1'
+    env:
+    - name: LIBGUESTFS_BACKEND
+      value: direct
+    command:
+    - sh
+    - -c
+    args:
+    - "set -e\nmkdir -p /var/tmp/v2v\nln -s /dev/block0 /var/tmp/v2v/db-server01-sda\n\
+      set +e\nvirt-v2v -i ova /ova/db-server01.ova -o kubevirt -os /var/tmp/v2v -on\
+      \ db-server01\nrc=$?\necho V2V_RC=$rc\n[ $rc = 0 ] || exit $rc\nc=0\nfor f in\
+      \ /var/tmp/v2v/db-server01-sd*; do\n  [ -L \"$f\" ] || { echo \"NG: ${f} was\
+      \ written as a file, not to the PVC\"; exit 91; }\n  c=$((c+1))\ndone\n[ $c\
+      \ = 1 ] || { echo \"NG: the number of disks does not match (${c})\"; exit 92;\
+      \ }\necho =====BEGIN-V2V-YAML=====\ncat /var/tmp/v2v/db-server01.yaml || exit\
+      \ 93\necho =====END-V2V-YAML=====\n"
+    volumeDevices:
+    - name: disk0
+      devicePath: /dev/block0
+    volumeMounts:
+    - name: ova
+      mountPath: /ova
+      readOnly: true
+  volumes:
+  - name: disk0
+    persistentVolumeClaim:
+      claimName: db-server01-disk0
+  - name: ova
+    nfs:
+      server: 192.0.2.5
+      path: /example/ova
+      readOnly: true

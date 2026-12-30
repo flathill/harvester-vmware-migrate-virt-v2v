@@ -1,0 +1,41 @@
+# sample of vm-import-controller v1.9.1 h1:sample
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  creationTimestamp: null
+  name: db-server01
+  namespace: example-ns
+spec:
+  runStrategy: RerunOnFailure
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        harvesterhci.io/vmName: db-server01
+    spec:
+      domain:
+        cpu:
+          cores: 1
+          sockets: 1
+          threads: 1
+        devices:
+          interfaces:
+          - bridge: {}
+            macAddress: 00:50:56:00:00:01
+            model: virtio
+            name: migrated-0
+        features:
+          acpi:
+            enabled: true
+        memory:
+          guest: 1024M
+        resources:
+          limits:
+            cpu: '1'
+            memory: 1024M
+      evictionStrategy: LiveMigrateIfPossible
+      networks:
+      - multus:
+          networkName: example-ns/example-lan
+        name: migrated-0
+status: {}

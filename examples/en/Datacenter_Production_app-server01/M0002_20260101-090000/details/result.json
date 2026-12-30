@@ -1,0 +1,1808 @@
+{
+ "title": {
+  "text": [
+   [
+    "Completed",
+    {}
+   ]
+  ]
+ },
+ "id": "M0002",
+ "vcenter": "vcenter.example.com",
+ "created": "2026-12-30T20:55:11",
+ "tool": "vm-migrate v0.10.0",
+ "parts": [
+  [
+   "vm-import-controller",
+   "sample of vm-import-controller v1.9.1 h1:sample"
+  ],
+  [
+   "virt-v2v",
+   "virt-v2v (sample)"
+  ],
+  [
+   {
+    "text": [
+     [
+      "virt-v2v container image",
+      {}
+     ]
+    ]
+   },
+   "quay.io/kubev2v/forklift-virt-v2v@sha256:283b66235edc3b3d0cfefa00941c35f4bca4704c24329e663fd081c770fa9d26"
+  ]
+ ],
+ "source": {
+  "raw": "app-server01",
+  "path": "/Datacenter/vm/Production/app-server01",
+  "guest": "sles15_64Guest",
+  "uuid": "42000000-0000-0000-0000-00000000ab01",
+  "win": false,
+  "drop": []
+ },
+ "target": {
+  "namespace": "example-ns",
+  "name": "app-server01",
+  "context": "example-context",
+  "os": {
+   "text": [
+    [
+     "Not available",
+     {}
+    ]
+   ]
+  }
+ },
+ "input": {
+  "storageClass": "harvester-longhorn",
+  "networks": {
+   "VM Network": "example-ns/example-lan",
+   "dv-example-net2": "example-ns/example-net2"
+  },
+  "nicNames": [
+   "nic-0",
+   "nic-1"
+  ],
+  "staticIPs": {},
+  "utcOffset": null,
+  "utcOffsetEntered": false
+ },
+ "made": [
+  {
+   "text": [
+    [
+     "Destination VM: {namespace}/{name}",
+     {
+      "namespace": "example-ns",
+      "name": "app-server01"
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "State: {phase} (node {node})",
+     {
+      "phase": "Running",
+      "node": {
+       "text": [
+        [
+         "none",
+         {}
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "OS startup: {evidence}",
+     {
+      "evidence": {
+       "text": [
+        [
+         "the guest agent responded",
+         {}
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "IP address (shown by Harvester; check the actual value in the guest OS): {addresses}",
+     {
+      "addresses": {
+       "text": [
+        [
+         "Not available",
+         {}
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "Disk {i}: PVC {n} ({size}, {storageclass})",
+     {
+      "i": 0,
+      "n": "app-server01-disk0",
+      "size": "40.0 GiB",
+      "storageclass": "harvester-longhorn"
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "Disk {i}: PVC {n} ({size}, {storageclass})",
+     {
+      "i": 1,
+      "n": "app-server01-disk1",
+      "size": "20.0 GiB",
+      "storageclass": "harvester-longhorn"
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "Disk {i}: PVC {n} ({size}, {storageclass})",
+     {
+      "i": 2,
+      "n": "app-server01-disk2",
+      "size": "5.5 GiB",
+      "storageclass": "harvester-longhorn"
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "VM manifest: {file}",
+     {
+      "file": "D:\\vm-migrate\\results\\Datacenter_Production_app-server01\\M0002_20260101-090000\\2_vm-manifest_app-server01.yaml"
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "Log: {path}",
+     {
+      "path": "D:\\vm-migrate\\results\\Datacenter_Production_app-server01\\M0002_20260101-090000\\3_run.log"
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "Files for investigation: {detail}",
+     {
+      "detail": "D:\\vm-migrate\\results\\Datacenter_Production_app-server01\\M0002_20260101-090000\\details"
+     }
+    ]
+   ]
+  }
+ ],
+ "warn": [
+  {
+   "text": [
+    [
+     "{count} disks: {label} is treated as the boot disk. The order is checked against the OVF after the export",
+     {
+      "count": 3,
+      "label": "Hard disk 1"
+     }
+    ]
+   ]
+  }
+ ],
+ "left": [
+  {
+   "text": [
+    [
+     "{what}: {path} ({path2})",
+     {
+      "what": {
+       "text": [
+        [
+         "Exported data",
+         {}
+        ]
+       ]
+      },
+      "path": "D:\\migration\\work\\app-server01",
+      "path2": {
+       "text": [
+        [
+         "folder",
+         {}
+        ]
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "text": [
+    [
+     "{what}: {path} ({path2})",
+     {
+      "what": "OVA",
+      "path": "D:\\migration\\app-server01.ova",
+      "path2": "0.0 GiB"
+     }
+    ]
+   ]
+  }
+ ],
+ "review": [],
+ "compare": [
+  [
+   "vm",
+   "domain.cpu",
+   {
+    "text": [
+     [
+      "CPU (total vCPUs)",
+      {}
+     ]
+    ]
+   },
+   "4",
+   "4",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.cpu.sockets",
+   {
+    "text": [
+     [
+      "CPU topology (sockets x cores)",
+      {}
+     ]
+    ]
+   },
+   "2×2",
+   "1×4",
+   true,
+   {
+    "text": [
+     [
+      "The total is the same. Consolidated into one socket",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "domain.resources.limits.cpu",
+   {
+    "text": [
+     [
+      "CPU limit",
+      {}
+     ]
+    ]
+   },
+   "4",
+   "4",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.memory.guest",
+   {
+    "text": [
+     [
+      "Memory",
+      {}
+     ]
+    ]
+   },
+   "8192 MiB",
+   "8192Mi",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.resources.limits.memory",
+   {
+    "text": [
+     [
+      "Memory limit",
+      {}
+     ]
+    ]
+   },
+   "8192 MiB",
+   "8192Mi",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.firmware.bootloader",
+   {
+    "text": [
+     [
+      "Firmware",
+      {}
+     ]
+    ]
+   },
+   "UEFI",
+   "UEFI",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.firmware.bootloader.efi.secureBoot",
+   {
+    "text": [
+     [
+      "Secure Boot",
+      {}
+     ]
+    ]
+   },
+   {
+    "text": [
+     [
+      "Enabled",
+      {}
+     ]
+    ]
+   },
+   {
+    "text": [
+     [
+      "Enabled",
+      {}
+     ]
+    ]
+   },
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "devices.disks",
+   {
+    "text": [
+     [
+      "Number of disks",
+      {}
+     ]
+    ]
+   },
+   "3",
+   "3",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "volumes[0]",
+   {
+    "text": [
+     [
+      "Disk {i} location",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "[example-ds] sample/disk2.vmdk",
+   "PVC app-server01-disk0",
+   true,
+   {
+    "text": [
+     [
+      "The data was converted and written by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.disks[0].disk.bus",
+   {
+    "text": [
+     [
+      "Disk {i} bus",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "scsi controller 0",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "volumes[1]",
+   {
+    "text": [
+     [
+      "Disk {i} location",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "[example-ds] sample/disk0.vmdk",
+   "PVC app-server01-disk1",
+   true,
+   {
+    "text": [
+     [
+      "The data was converted and written by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.disks[1].disk.bus",
+   {
+    "text": [
+     [
+      "Disk {i} bus",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "scsi controller 1",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "volumes[2]",
+   {
+    "text": [
+     [
+      "Disk {i} location",
+      {
+       "i": 2
+      }
+     ]
+    ]
+   },
+   "[example-ds] sample/disk1.vmdk",
+   "PVC app-server01-disk2",
+   true,
+   {
+    "text": [
+     [
+      "The data was converted and written by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.disks[2].disk.bus",
+   {
+    "text": [
+     [
+      "Disk {i} bus",
+      {
+       "i": 2
+      }
+     ]
+    ]
+   },
+   "nvme controller 0",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces",
+   {
+    "text": [
+     [
+      "Number of NICs",
+      {}
+     ]
+    ]
+   },
+   "2",
+   "2",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "devices.interfaces[0].name",
+   {
+    "text": [
+     [
+      "NIC{i} name",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "",
+   "nic-0",
+   true,
+   {
+    "text": [
+     [
+      "As entered",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[0].macAddress",
+   {
+    "text": [
+     [
+      "NIC{i} MAC address",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "00:50:56:00:00:11",
+   "00:50:56:00:00:11",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "networks[0].multus.networkName",
+   {
+    "text": [
+     [
+      "NIC{i} network",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "VM Network",
+   "example-ns/example-lan",
+   true,
+   {
+    "text": [
+     [
+      "As entered in the network mapping",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[0].model",
+   {
+    "text": [
+     [
+      "NIC{i} model",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[1].name",
+   {
+    "text": [
+     [
+      "NIC{i} name",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "",
+   "nic-1",
+   true,
+   {
+    "text": [
+     [
+      "As entered",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[1].macAddress",
+   {
+    "text": [
+     [
+      "NIC{i} MAC address",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "00:50:56:00:00:12",
+   "00:50:56:00:00:12",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "networks[1].multus.networkName",
+   {
+    "text": [
+     [
+      "NIC{i} network",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "dv-example-net2",
+   "example-ns/example-net2",
+   true,
+   {
+    "text": [
+     [
+      "As entered in the network mapping",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[1].model",
+   {
+    "text": [
+     [
+      "NIC{i} model",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "domain.firmware.uuid",
+   {
+    "text": [
+     [
+      "SMBIOS UUID",
+      {}
+     ]
+    ]
+   },
+   "",
+   "auto-uuid",
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "domain.firmware.serial",
+   {
+    "text": [
+     [
+      "Serial number",
+      {}
+     ]
+    ]
+   },
+   "",
+   "auto-serial",
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "domain.machine.type",
+   {
+    "text": [
+     [
+      "Machine type",
+      {}
+     ]
+    ]
+   },
+   "",
+   "q35",
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "affinity.nodeAffinity",
+   {
+    "text": [
+     [
+      "Node selection (nodeAffinity)",
+      {}
+     ]
+    ]
+   },
+   "",
+   {
+    "text": [
+     "network.harvesterhci.io/mgmt"
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "pvc",
+   "app-server01-disk0",
+   "PVC app-server01-disk0",
+   "40.0 GiB",
+   {
+    "text": [
+     [
+      "{capacity} bytes",
+      {
+       "capacity": 42949672960
+      }
+     ]
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "The capacity is not smaller than the source. No dependency on an image",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "pvc",
+   "app-server01-disk1",
+   "PVC app-server01-disk1",
+   "20.0 GiB",
+   {
+    "text": [
+     [
+      "{capacity} bytes",
+      {
+       "capacity": 21474836480
+      }
+     ]
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "The capacity is not smaller than the source. No dependency on an image",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "pvc",
+   "app-server01-disk2",
+   "PVC app-server01-disk2",
+   "5.5 GiB",
+   {
+    "text": [
+     [
+      "{capacity} bytes",
+      {
+       "capacity": 5905580032
+      }
+     ]
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "The capacity is not smaller than the source. No dependency on an image",
+      {}
+     ]
+    ]
+   }
+  ]
+ ],
+ "stages": [
+  [
+   "read",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "shutdown",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "export",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "ova",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "pvc",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "convert",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "manifest",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "start",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ],
+  [
+   "verify",
+   "completed",
+   "2026-12-30T20:55:11",
+   0
+  ]
+ ],
+ "audit": [
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: VM configuration and power state",
+   "command": "govc vm.info -json /Datacenter/vm/Production/app-server01",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: search for objects",
+   "command": "govc find / -type DistributedVirtualPortgroup",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: properties of vCenter, ESXi hosts, and port groups",
+   "command": "govc object.collect -s /DC/network/dv-example-net2 key",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: VM configuration (a function of vm-import-controller connects from a temporary pod at the destination)",
+   "command": "kubectl exec -i app-server01-vmspec -n example-ns -- /tmp/harvester-vmspec",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: VM configuration and power state",
+   "command": "govc vm.info -json /Datacenter/vm/Production/app-server01",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: search for objects",
+   "command": "govc find / -type DistributedVirtualPortgroup",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: properties of vCenter, ESXi hosts, and port groups",
+   "command": "govc object.collect -s /DC/network/dv-example-net2 key",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "export",
+   "kind": "Export: read the disks of a powered-off VM",
+   "command": "govc export.ovf -sha 256 -name app-server01 -vm /Datacenter/vm/Production/app-server01 D:\\migration\\work\\app-server01",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: VM configuration and power state",
+   "command": "govc vm.info -json /Datacenter/vm/Production/app-server01",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: search for objects",
+   "command": "govc find / -type DistributedVirtualPortgroup",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: properties of vCenter, ESXi hosts, and port groups",
+   "command": "govc object.collect -s /DC/network/dv-example-net2 key",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: VM configuration and power state",
+   "command": "govc vm.info -json /Datacenter/vm/Production/app-server01",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: search for objects",
+   "command": "govc find / -type DistributedVirtualPortgroup",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: properties of vCenter, ESXi hosts, and port groups",
+   "command": "govc object.collect -s /DC/network/dv-example-net2 key",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk",
+   "result": "succeeded"
+  },
+  {
+   "start": "2026-12-30T20:55:11",
+   "end": "2026-12-30T20:55:11",
+   "n": 1,
+   "class": "read",
+   "kind": "Read: size of disk files",
+   "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk",
+   "result": "succeeded"
+  }
+ ],
+ "vic": {
+  "apiVersion": "kubevirt.io/v1",
+  "kind": "VirtualMachine",
+  "metadata": {
+   "creationTimestamp": null,
+   "name": "app-server01",
+   "namespace": "example-ns"
+  },
+  "spec": {
+   "runStrategy": "RerunOnFailure",
+   "template": {
+    "metadata": {
+     "creationTimestamp": null,
+     "labels": {
+      "harvesterhci.io/vmName": "app-server01"
+     }
+    },
+    "spec": {
+     "domain": {
+      "cpu": {
+       "cores": 4,
+       "sockets": 2,
+       "threads": 1
+      },
+      "devices": {
+       "interfaces": [
+        {
+         "bridge": {},
+         "macAddress": "00:50:56:00:00:11",
+         "model": "virtio",
+         "name": "migrated-0"
+        },
+        {
+         "bridge": {},
+         "macAddress": "00:50:56:00:00:12",
+         "model": "virtio",
+         "name": "migrated-1"
+        }
+       ]
+      },
+      "features": {
+       "acpi": {
+        "enabled": true
+       },
+       "smm": {
+        "enabled": true
+       }
+      },
+      "firmware": {
+       "bootloader": {
+        "efi": {
+         "secureBoot": true
+        }
+       }
+      },
+      "memory": {
+       "guest": "8192M"
+      },
+      "resources": {
+       "limits": {
+        "cpu": "4",
+        "memory": "8192M"
+       }
+      }
+     },
+     "evictionStrategy": "LiveMigrateIfPossible",
+     "networks": [
+      {
+       "multus": {
+        "networkName": "example-ns/example-lan"
+       },
+       "name": "migrated-0"
+      },
+      {
+       "multus": {
+        "networkName": "example-ns/example-net2"
+       },
+       "name": "migrated-1"
+      }
+     ]
+    }
+   }
+  },
+  "status": {}
+ },
+ "v2v": {
+  "apiVersion": "kubevirt.io/v1",
+  "kind": "VirtualMachine",
+  "metadata": {
+   "name": "app-server01"
+  },
+  "spec": {
+   "template": {
+    "spec": {
+     "domain": {
+      "cpu": {
+       "cores": 2,
+       "sockets": 2
+      },
+      "devices": {
+       "disks": [
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-0"
+        },
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-1"
+        },
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-2"
+        }
+       ]
+      },
+      "resources": {
+       "requests": {
+        "memory": "8192Mi"
+       }
+      }
+     },
+     "volumes": [
+      {
+       "hostDisk": {
+        "path": "/var/tmp/v2v/app-server01-sda",
+        "type": "Disk"
+       },
+       "name": "disk-0"
+      },
+      {
+       "hostDisk": {
+        "path": "/var/tmp/v2v/app-server01-sdb",
+        "type": "Disk"
+       },
+       "name": "disk-1"
+      },
+      {
+       "hostDisk": {
+        "path": "/var/tmp/v2v/app-server01-sdc",
+        "type": "Disk"
+       },
+       "name": "disk-2"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "written": {
+  "apiVersion": "kubevirt.io/v1",
+  "kind": "VirtualMachine",
+  "metadata": {
+   "name": "app-server01",
+   "namespace": "example-ns",
+   "annotations": {
+    "harvesterhci.io/volumeClaimTemplates": "[{\"metadata\":{\"name\":\"app-server01-disk0\"},\"spec\":{\"accessModes\":[\"ReadWriteMany\"],\"volumeMode\":\"Block\",\"storageClassName\":\"harvester-longhorn\",\"resources\":{\"requests\":{\"storage\":\"42949672960\"}}}},{\"metadata\":{\"name\":\"app-server01-disk1\"},\"spec\":{\"accessModes\":[\"ReadWriteMany\"],\"volumeMode\":\"Block\",\"storageClassName\":\"harvester-longhorn\",\"resources\":{\"requests\":{\"storage\":\"21474836480\"}}}},{\"metadata\":{\"name\":\"app-server01-disk2\"},\"spec\":{\"accessModes\":[\"ReadWriteMany\"],\"volumeMode\":\"Block\",\"storageClassName\":\"harvester-longhorn\",\"resources\":{\"requests\":{\"storage\":\"5905580032\"}}}}]"
+   }
+  },
+  "spec": {
+   "runStrategy": "RerunOnFailure",
+   "template": {
+    "metadata": {
+     "labels": {
+      "harvesterhci.io/vmName": "app-server01"
+     }
+    },
+    "spec": {
+     "domain": {
+      "cpu": {
+       "cores": 4,
+       "sockets": 1,
+       "threads": 1
+      },
+      "devices": {
+       "interfaces": [
+        {
+         "bridge": {},
+         "macAddress": "00:50:56:00:00:11",
+         "model": "virtio",
+         "name": "nic-0"
+        },
+        {
+         "bridge": {},
+         "macAddress": "00:50:56:00:00:12",
+         "model": "virtio",
+         "name": "nic-1"
+        }
+       ],
+       "disks": [
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-0",
+         "bootOrder": 1
+        },
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-1",
+         "bootOrder": 2
+        },
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-2",
+         "bootOrder": 3
+        }
+       ]
+      },
+      "features": {
+       "acpi": {
+        "enabled": true
+       },
+       "smm": {
+        "enabled": true
+       }
+      },
+      "firmware": {
+       "bootloader": {
+        "efi": {
+         "secureBoot": true
+        }
+       }
+      },
+      "memory": {
+       "guest": "8192Mi"
+      },
+      "resources": {
+       "limits": {
+        "cpu": "4",
+        "memory": "8192Mi"
+       }
+      }
+     },
+     "evictionStrategy": "LiveMigrateIfPossible",
+     "networks": [
+      {
+       "multus": {
+        "networkName": "example-ns/example-lan"
+       },
+       "name": "nic-0"
+      },
+      {
+       "multus": {
+        "networkName": "example-ns/example-net2"
+       },
+       "name": "nic-1"
+      }
+     ],
+     "volumes": [
+      {
+       "name": "disk-0",
+       "persistentVolumeClaim": {
+        "claimName": "app-server01-disk0"
+       }
+      },
+      {
+       "name": "disk-1",
+       "persistentVolumeClaim": {
+        "claimName": "app-server01-disk1"
+       }
+      },
+      {
+       "name": "disk-2",
+       "persistentVolumeClaim": {
+        "claimName": "app-server01-disk2"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "live": {
+  "apiVersion": "kubevirt.io/v1",
+  "kind": "VirtualMachine",
+  "metadata": {
+   "name": "app-server01",
+   "namespace": "example-ns",
+   "uid": "u16",
+   "labels": {},
+   "annotations": {
+    "harvesterhci.io/volumeClaimTemplates": "[{\"metadata\":{\"name\":\"app-server01-disk0\"},\"spec\":{\"accessModes\":[\"ReadWriteMany\"],\"volumeMode\":\"Block\",\"storageClassName\":\"harvester-longhorn\",\"resources\":{\"requests\":{\"storage\":\"42949672960\"}}}},{\"metadata\":{\"name\":\"app-server01-disk1\"},\"spec\":{\"accessModes\":[\"ReadWriteMany\"],\"volumeMode\":\"Block\",\"storageClassName\":\"harvester-longhorn\",\"resources\":{\"requests\":{\"storage\":\"21474836480\"}}}},{\"metadata\":{\"name\":\"app-server01-disk2\"},\"spec\":{\"accessModes\":[\"ReadWriteMany\"],\"volumeMode\":\"Block\",\"storageClassName\":\"harvester-longhorn\",\"resources\":{\"requests\":{\"storage\":\"5905580032\"}}}}]"
+   }
+  },
+  "spec": {
+   "runStrategy": "RerunOnFailure",
+   "template": {
+    "metadata": {
+     "labels": {
+      "harvesterhci.io/vmName": "app-server01"
+     }
+    },
+    "spec": {
+     "domain": {
+      "cpu": {
+       "cores": 4,
+       "sockets": 1,
+       "threads": 1
+      },
+      "devices": {
+       "interfaces": [
+        {
+         "bridge": {},
+         "macAddress": "00:50:56:00:00:11",
+         "model": "virtio",
+         "name": "nic-0"
+        },
+        {
+         "bridge": {},
+         "macAddress": "00:50:56:00:00:12",
+         "model": "virtio",
+         "name": "nic-1"
+        }
+       ],
+       "disks": [
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-0",
+         "bootOrder": 1
+        },
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-1",
+         "bootOrder": 2
+        },
+        {
+         "disk": {
+          "bus": "virtio"
+         },
+         "name": "disk-2",
+         "bootOrder": 3
+        }
+       ]
+      },
+      "features": {
+       "acpi": {
+        "enabled": true
+       },
+       "smm": {
+        "enabled": true
+       }
+      },
+      "firmware": {
+       "bootloader": {
+        "efi": {
+         "secureBoot": true
+        }
+       },
+       "uuid": "auto-uuid",
+       "serial": "auto-serial"
+      },
+      "memory": {
+       "guest": "8192Mi"
+      },
+      "resources": {
+       "limits": {
+        "cpu": "4",
+        "memory": "8192Mi"
+       }
+      },
+      "machine": {
+       "type": "q35"
+      }
+     },
+     "evictionStrategy": "LiveMigrateIfPossible",
+     "networks": [
+      {
+       "multus": {
+        "networkName": "example-ns/example-lan"
+       },
+       "name": "nic-0"
+      },
+      {
+       "multus": {
+        "networkName": "example-ns/example-net2"
+       },
+       "name": "nic-1"
+      }
+     ],
+     "volumes": [
+      {
+       "name": "disk-0",
+       "persistentVolumeClaim": {
+        "claimName": "app-server01-disk0"
+       }
+      },
+      {
+       "name": "disk-1",
+       "persistentVolumeClaim": {
+        "claimName": "app-server01-disk1"
+       }
+      },
+      {
+       "name": "disk-2",
+       "persistentVolumeClaim": {
+        "claimName": "app-server01-disk2"
+       }
+      }
+     ],
+     "affinity": {
+      "nodeAffinity": {
+       "requiredDuringSchedulingIgnoredDuringExecution": {
+        "nodeSelectorTerms": [
+         {
+          "matchExpressions": [
+           {
+            "key": "network.harvesterhci.io/mgmt",
+            "operator": "In",
+            "values": [
+             "true"
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "status": {
+   "printableStatus": "Running"
+  }
+ },
+ "writtenPvcs": [
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "name": "app-server01-disk0",
+    "namespace": "example-ns"
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteMany"
+    ],
+    "volumeMode": "Block",
+    "storageClassName": "harvester-longhorn",
+    "resources": {
+     "requests": {
+      "storage": "42949672960"
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "name": "app-server01-disk1",
+    "namespace": "example-ns"
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteMany"
+    ],
+    "volumeMode": "Block",
+    "storageClassName": "harvester-longhorn",
+    "resources": {
+     "requests": {
+      "storage": "21474836480"
+     }
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "name": "app-server01-disk2",
+    "namespace": "example-ns"
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteMany"
+    ],
+    "volumeMode": "Block",
+    "storageClassName": "harvester-longhorn",
+    "resources": {
+     "requests": {
+      "storage": "5905580032"
+     }
+    }
+   }
+  }
+ ],
+ "livePvcs": [
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "name": "app-server01-disk0",
+    "namespace": "example-ns",
+    "uid": "u12",
+    "labels": {}
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteMany"
+    ],
+    "volumeMode": "Block",
+    "storageClassName": "harvester-longhorn",
+    "resources": {
+     "requests": {
+      "storage": "42949672960"
+     }
+    }
+   },
+   "status": {
+    "capacity": {
+     "storage": "42949672960"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "name": "app-server01-disk1",
+    "namespace": "example-ns",
+    "uid": "u13",
+    "labels": {}
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteMany"
+    ],
+    "volumeMode": "Block",
+    "storageClassName": "harvester-longhorn",
+    "resources": {
+     "requests": {
+      "storage": "21474836480"
+     }
+    }
+   },
+   "status": {
+    "capacity": {
+     "storage": "21474836480"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "name": "app-server01-disk2",
+    "namespace": "example-ns",
+    "uid": "u14",
+    "labels": {}
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteMany"
+    ],
+    "volumeMode": "Block",
+    "storageClassName": "harvester-longhorn",
+    "resources": {
+     "requests": {
+      "storage": "5905580032"
+     }
+    }
+   },
+   "status": {
+    "capacity": {
+     "storage": "5905580032"
+    }
+   }
+  }
+ ]
+}

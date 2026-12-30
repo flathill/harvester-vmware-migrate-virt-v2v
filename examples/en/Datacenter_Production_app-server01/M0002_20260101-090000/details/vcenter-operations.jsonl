@@ -1,0 +1,52 @@
+{"id": "6efc8186", "start": "2026-12-30T20:55:11", "command": "govc vm.info -json /Datacenter/vm/Production/app-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "6efc8186", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "79441360", "start": "2026-12-30T20:55:11", "command": "govc find / -type DistributedVirtualPortgroup", "class": "read", "kind": "Read: search for objects"}
+{"id": "79441360", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "ff2c1054", "start": "2026-12-30T20:55:11", "command": "govc object.collect -s /DC/network/dv-example-net2 key", "class": "read", "kind": "Read: properties of vCenter, ESXi hosts, and port groups"}
+{"id": "ff2c1054", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "0205eabe", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "0205eabe", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "4be94eb3", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "4be94eb3", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "517bdba5", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "517bdba5", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "266641ca", "start": "2026-12-30T20:55:11", "command": "kubectl exec -i app-server01-vmspec -n example-ns -- /tmp/harvester-vmspec", "class": "read", "kind": "Read: VM configuration (a function of vm-import-controller connects from a temporary pod at the destination)"}
+{"id": "266641ca", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "365e876a", "start": "2026-12-30T20:55:11", "command": "govc vm.info -json /Datacenter/vm/Production/app-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "365e876a", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "265de218", "start": "2026-12-30T20:55:11", "command": "govc find / -type DistributedVirtualPortgroup", "class": "read", "kind": "Read: search for objects"}
+{"id": "265de218", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "6822314b", "start": "2026-12-30T20:55:11", "command": "govc object.collect -s /DC/network/dv-example-net2 key", "class": "read", "kind": "Read: properties of vCenter, ESXi hosts, and port groups"}
+{"id": "6822314b", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "66e5e699", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "66e5e699", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "8d9ea439", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "8d9ea439", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "2f59c54d", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "2f59c54d", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "a8c94591", "start": "2026-12-30T20:55:11", "command": "govc export.ovf -sha 256 -name app-server01 -vm /Datacenter/vm/Production/app-server01 D:\\migration\\work\\app-server01", "class": "export", "kind": "Export: read the disks of a powered-off VM"}
+{"id": "a8c94591", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "0e580651", "start": "2026-12-30T20:55:11", "command": "govc vm.info -json /Datacenter/vm/Production/app-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "0e580651", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "f613bf31", "start": "2026-12-30T20:55:11", "command": "govc find / -type DistributedVirtualPortgroup", "class": "read", "kind": "Read: search for objects"}
+{"id": "f613bf31", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "468bad10", "start": "2026-12-30T20:55:11", "command": "govc object.collect -s /DC/network/dv-example-net2 key", "class": "read", "kind": "Read: properties of vCenter, ESXi hosts, and port groups"}
+{"id": "468bad10", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "f6954937", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "f6954937", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "c422103c", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "c422103c", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "60f2045d", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "60f2045d", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "7ec82dcf", "start": "2026-12-30T20:55:11", "command": "govc vm.info -json /Datacenter/vm/Production/app-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "7ec82dcf", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "f28245d2", "start": "2026-12-30T20:55:11", "command": "govc find / -type DistributedVirtualPortgroup", "class": "read", "kind": "Read: search for objects"}
+{"id": "f28245d2", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "2be83bc3", "start": "2026-12-30T20:55:11", "command": "govc object.collect -s /DC/network/dv-example-net2 key", "class": "read", "kind": "Read: properties of vCenter, ESXi hosts, and port groups"}
+{"id": "2be83bc3", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "1ab0b52a", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "1ab0b52a", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "b50140bb", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "b50140bb", "end": "2026-12-30T20:55:11", "result": "succeeded"}
+{"id": "eb39ad71", "start": "2026-12-30T20:55:11", "command": "govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "eb39ad71", "end": "2026-12-30T20:55:11", "result": "succeeded"}

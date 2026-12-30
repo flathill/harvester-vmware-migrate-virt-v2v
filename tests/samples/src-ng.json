@@ -1,0 +1,113 @@
+{
+ "virtualMachines": [
+  {
+   "config": {
+    "name": "sample-ng",
+    "uuid": "42000000-0000-0000-0000-000000000004",
+    "changeVersion": "2026-12-01T00:00:00.000000Z",
+    "guestId": "windows2022srvNext_64Guest",
+    "firmware": "efi",
+    "template": false,
+    "bootOptions": {
+     "efiSecureBootEnabled": false
+    },
+    "hardware": {
+     "numCPU": 2,
+     "numCoresPerSocket": 1,
+     "memoryMB": 4096,
+     "device": [
+      {
+       "_typeName": "VirtualController",
+       "key": 1000,
+       "deviceInfo": {
+        "label": "SCSI controller 0"
+       },
+       "busNumber": 0,
+       "sharedBus": "physicalSharing"
+      },
+      {
+       "_typeName": "VirtualDisk",
+       "key": 2000,
+       "deviceInfo": {
+        "label": "Hard disk 1"
+       },
+       "controllerKey": 1000,
+       "unitNumber": 0,
+       "capacityInBytes": 42949672960,
+       "backing": {
+        "diskMode": "persistent",
+        "sharing": "sharingNone",
+        "fileName": "[datastore-example] x/x.vmdk",
+        "parent": {
+         "fileName": "[datastore-example] x/base.vmdk"
+        }
+       }
+      },
+      {
+       "_typeName": "VirtualDisk",
+       "key": 2001,
+       "deviceInfo": {
+        "label": "Hard disk 2"
+       },
+       "controllerKey": 1000,
+       "unitNumber": 1,
+       "capacityInBytes": 10737418240,
+       "backing": {
+        "diskMode": "persistent",
+        "sharing": "sharingNone",
+        "fileName": "[datastore-example] x/x.vmdk",
+        "compatibilityMode": "physicalMode",
+        "lunUuid": "0"
+       }
+      },
+      {
+       "_typeName": "VirtualTPM",
+       "key": 11000,
+       "deviceInfo": {
+        "label": "Virtual TPM"
+       }
+      },
+      {
+       "key": 13000,
+       "deviceInfo": {
+        "label": "PCI device 0"
+       }
+      },
+      {
+       "_typeName": "VirtualVmxnet3",
+       "key": 4000,
+       "deviceInfo": {
+        "label": "Network adapter 1"
+       },
+       "macAddress": "00:50:56:00:00:31",
+       "connectable": {
+        "startConnected": true
+       },
+       "backing": {
+        "deviceName": "unknown-net"
+       }
+      }
+     ]
+    }
+   },
+   "runtime": {
+    "powerState": "poweredOn",
+    "connectionState": "connected",
+    "consolidationNeeded": false
+   },
+   "summary": {
+    "config": {
+     "tpmPresent": true
+    },
+    "storage": {
+     "committed": 16106127360
+    }
+   },
+   "snapshot": {
+    "currentSnapshot": {
+     "value": "snapshot-1"
+    }
+   }
+  }
+ ]
+}

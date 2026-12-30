@@ -1,0 +1,132 @@
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 vCenter folders
+2026-12-30T20:55:11   /Datacenter/vm/Production   VMs: 3
+2026-12-30T20:55:11   /Datacenter/vm/Test         VMs: 1
+2026-12-30T20:55:11 Folder name (0 to return to the main menu): /Datacenter/vm/Production
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 VMs in /Datacenter/vm/Production
+2026-12-30T20:55:11   VM name        Power   Migration
+2026-12-30T20:55:11   app-server01   Off     -
+2026-12-30T20:55:11   db-server01    Off     Failed (M0001)
+2026-12-30T20:55:11   web-server01   On      -
+2026-12-30T20:55:11 VM name (0 to return to the folder selection): app-server01
+2026-12-30T20:55:11 Source: /Datacenter/vm/Production/app-server01
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 Available StorageClasses
+2026-12-30T20:55:11   1  harvester-longhorn   driver.longhorn.io   ← last choice
+2026-12-30T20:55:11   0  Return to the previous item
+2026-12-30T20:55:11 StorageClass number (Enter for 1): (Enter)
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 Port groups used by this VM (2)
+2026-12-30T20:55:11   1/2  VM Network        VLAN 10     NIC0 (00:50:56:00:00:11)
+2026-12-30T20:55:11   2/2  dv-example-net2   VLAN 20     NIC1 (00:50:56:00:00:12)
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 Available destination networks
+2026-12-30T20:55:11   1  example-ns/example-lan    VLAN 10
+2026-12-30T20:55:11   2  example-ns/example-net2   VLAN 20
+2026-12-30T20:55:11   0  Return to the previous item
+2026-12-30T20:55:11 
+2026-12-30T20:55:11   Last choice: VM Network (VLAN 10) -> example-ns/example-lan
+2026-12-30T20:55:11 1/2  Destination number for VM Network (VLAN 10) (Enter for 1): 1
+2026-12-30T20:55:11 2/2  Destination number for dv-example-net2 (VLAN 20): 2
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 NIC names at the destination (0 to return to the previous item)
+2026-12-30T20:55:11 Name of NIC0 (00:50:56:00:00:11, VM Network) (Enter for nic-0): (Enter)
+2026-12-30T20:55:11 Name of NIC1 (00:50:56:00:00:12, dv-example-net2) (Enter for nic-1): (Enter)
+2026-12-30T20:55:11 vm-migrate > Migrate > Confirm
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 The migration will use these settings
+2026-12-30T20:55:11   Source        /Datacenter/vm/Production/app-server01 (powered off)
+2026-12-30T20:55:11   Destination   example-ns/app-server01, StorageClass harvester-longhorn
+2026-12-30T20:55:11   Networks      nic-0  VM Network (VLAN 10)      -> example-ns/example-lan (VLAN 10)
+2026-12-30T20:55:11                 nic-1  dv-example-net2 (VLAN 20) -> example-ns/example-net2 (VLAN 20)
+2026-12-30T20:55:11   Shutdown      Already powered off
+2026-12-30T20:55:11   Note          3 disks: Hard disk 1 is treated as the boot disk. The order is checked against the OVF after the export
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 Actions
+2026-12-30T20:55:11   yes  Start the migration with these settings
+2026-12-30T20:55:11   1    Select the source VM again
+2026-12-30T20:55:11   2    Select the StorageClass again
+2026-12-30T20:55:11   3    Select the networks again
+2026-12-30T20:55:11   4    Enter the NIC names again
+2026-12-30T20:55:11   0    Cancel and return to the main menu
+2026-12-30T20:55:11 yes or a number: yes
+2026-12-30T20:55:11 Migration started. ID M0002
+2026-12-30T20:55:11 To migrate other VMs at the same time, start vm-migrate.cmd again
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 [1/9] Read settings (0 s from start)
+2026-12-30T20:55:11   Source        /Datacenter/vm/Production/app-server01 (sles15_64Guest, powered off)
+2026-12-30T20:55:11                 vCPUs: 4 (sockets: 2, cores per socket: 2), 8192 MiB, UEFI (Secure Boot), disks 40.0 GiB, 20.0 GiB, 5.5 GiB
+2026-12-30T20:55:11   Destination   example-ns/app-server01, StorageClass harvester-longhorn
+2026-12-30T20:55:11   NIC0          00:50:56:00:00:11  VM Network -> example-ns/example-lan (nic-0)
+2026-12-30T20:55:11   NIC1          00:50:56:00:00:12  dv-example-net2 -> example-ns/example-net2 (nic-1)
+2026-12-30T20:55:11   Note          3 disks: Hard disk 1 is treated as the boot disk. The order is checked against the OVF after the export
+2026-12-30T20:55:11   Free space    D:\migration\work 412.0 GiB (up to 18.9 GiB needed, based on 9.0 GiB used in the datastore)
+2026-12-30T20:55:11   Result: this VM can be migrated
+2026-12-30T20:55:11   Created the VM definition with a function of vm-import-controller (the temporary pod was deleted)
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [2/9] Shutdown (0 s from start)
+2026-12-30T20:55:11   The VM is powered off
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [3/9] OVF export (0 s from start)
+2026-12-30T20:55:11   0 s elapsed, 0.0 GiB (up to 9.4 GiB)
+2026-12-30T20:55:11   Exported data  D:\migration\work\app-server01 (0.0 GiB)
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [4/9] Create OVA (0 s from start)
+2026-12-30T20:55:11   0 s elapsed, 0 GiB
+2026-12-30T20:55:11   OVA  D:\migration\app-server01.ova (0.0 GiB)
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [5/9] Create PVCs (0 s from start)
+2026-12-30T20:55:11   Created  app-server01-disk0 (40.0 GiB, harvester-longhorn)
+2026-12-30T20:55:11   Created  app-server01-disk1 (20.0 GiB, harvester-longhorn)
+2026-12-30T20:55:11   Created  app-server01-disk2 (5.5 GiB, harvester-longhorn)
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [6/9] virt-v2v conversion (0 s from start)
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [7/9] Generate the manifest (0 s from start)
+2026-12-30T20:55:11   All 23 items match the settings of the source
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [8/9] Start the VM (0 s from start)
+2026-12-30T20:55:11   0 s elapsed, Running, waiting for the OS
+2026-12-30T20:55:11   The OS has started (the guest agent responded)
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 [9/9] Verify (0 s from start)
+2026-12-30T20:55:11   26 of 26 items match the source. The cluster added 4 other items
+2026-12-30T20:55:11   Done (0 s)
+2026-12-30T20:55:11 
+2026-12-30T20:55:11 Result: Completed (0 s in total, not counting the wait for shutdown)
+2026-12-30T20:55:11   Destination VM  example-ns/app-server01 (running)
+2026-12-30T20:55:12   Location        D:\vm-migrate\results\Datacenter_Production_app-server01\M0002_20260101-090000
+2026-12-30T20:55:12   Report          (in this location) 1_report_app-server01_M0002.xlsx
+2026-12-30T20:55:12   VM definition   (in this location) 2_vm-manifest_app-server01.yaml
+2026-12-30T20:55:12   List            D:\vm-migrate\results\list.xlsx
+2026-12-30T20:55:12 What the administrator does next
+2026-12-30T20:55:12   - Check the settings, data, and applications in the guest OS
+2026-12-30T20:55:12   - Keep the source VM powered off to avoid duplicate IP and MAC addresses
+2026-12-30T20:55:12   - After these checks, run "Clean up (completed)"
+2026-12-30T20:55:12 vm-migrate > Clean up (completed) > Confirm
+2026-12-30T20:55:12 
+2026-12-30T20:55:12 VM: app-server01 (M0002, Completed)
+2026-12-30T20:55:12 
+2026-12-30T20:55:12 Deletes temporary files that are no longer needed and frees space on the migration server.
+2026-12-30T20:55:12 
+2026-12-30T20:55:12 To be deleted
+2026-12-30T20:55:12   Exported data          D:\migration\work\app-server01      0.0 GiB
+2026-12-30T20:55:12   OVA                    D:\migration\app-server01.ova   0.0 GiB
+2026-12-30T20:55:12 Not deleted
+2026-12-30T20:55:12   Source VM, destination VM, and destination disks (the running VM is not affected)
+2026-12-30T20:55:12 
+2026-12-30T20:55:12 Have you checked that the destination VM works?
+2026-12-30T20:55:12 Deleted data cannot be restored.
+2026-12-30T20:55:12 
+2026-12-30T20:55:12 Actions
+2026-12-30T20:55:12   yes  Delete the temporary files
+2026-12-30T20:55:12   1    Select the VM again
+2026-12-30T20:55:12   0    Return to the main menu without deleting
+2026-12-30T20:55:12 yes or a number: yes
+2026-12-30T20:55:12   Deleted  Exported data  D:\migration\work\app-server01
+2026-12-30T20:55:12   Deleted  OVA  D:\migration\app-server01.ova
+2026-12-30T20:55:12 
+2026-12-30T20:55:12 2 items deleted. The migration server has 412.0 GiB free.
+2026-12-30T20:55:12 What to do next
+2026-12-30T20:55:12   The migration of this VM is finished. Keep the source VM powered off

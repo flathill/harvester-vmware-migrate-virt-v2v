@@ -1,0 +1,46 @@
+name: Bug report
+description: Report a failed migration, a display problem, or another defect
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include IP addresses, host names, VM names, user names, passwords, or kubeconfig files.** Before you attach a log, replace them with values such as `192.0.2.10` and `vm-a`.
+  - type: input
+    id: version
+    attributes:
+      label: Version of the migration tool
+      placeholder: v0.10.0
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Versions of Harvester and vCenter, destination storage, and guest OS.
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: Stage at which it stopped
+      placeholder: 6/9 virt-v2v
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Copy the text shown on the screen.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Relevant parts of the run log and the conversion log, with sensitive values masked.
+      render: text
+  - type: checkboxes
+    id: masked
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed IP addresses, host names, VM names, and credentials.
+          required: true

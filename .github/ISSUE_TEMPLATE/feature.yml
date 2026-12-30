@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a feature, support for another environment, or an improvement to the documents
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not include IP addresses, host names, VM names, or user names.** For the design principles, see the [contributing guide](../blob/HEAD/CONTRIBUTING.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: If relevant, versions of Harvester and vCenter, storage, and guest OS.

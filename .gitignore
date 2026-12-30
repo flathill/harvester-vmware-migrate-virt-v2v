@@ -1,0 +1,25 @@
+# 秘密と環境の情報
+kubeconfig*
+*.kubeconfig
+*.pem
+*.key
+*.env
+settings.yaml
+/*.yaml
+!/config.example.yaml
+!/config.example.ja.yaml
+/results/
+
+# 取得・生成した物
+.cache/
+dist/
+harvester-vmspec
+*.exe
+*.zip
+*.ova
+*.vmdk
+__pycache__/
+*.pyc
+.venv/
+*.iso
+/test-environment/config.yaml

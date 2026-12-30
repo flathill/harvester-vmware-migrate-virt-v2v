@@ -1,0 +1,39 @@
+# 説明：docs/ja/guide.md の「設定の変更」　文書の一覧：README.ja.md
+# vm-migrate の設定ファイルのサンプルです。通常は「初期設定」が作成するため、手動での作成は必要ありません。
+# 別名でコピーし、<…> をすべて環境の値に置き換えてください。置き換えていない項目があると、ツールは起動しません。
+# vCenter のパスワードは、このファイルに記載しないでください。画面で入力するか、環境変数 GOVC_PASSWORD で渡します。
+
+language: ja                               # 画面・ログ・Excel の言語です。en（英語）または ja（日本語）を指定します。
+
+# --- 移行先
+kubeconfig: <kubeconfig のパス>            # ツールは内容を表示・保存しません。
+kubeContext: <コンテキスト名>              # 必須です。接続先の誤りを防ぎます。
+namespace: <移行先の名前空間>              # 事前に作成してください。
+storageClass: <StorageClass の名前>        # 画面での初回の初期値です。longhorn-image-… などのイメージ専用の StorageClass は使用できません。
+accessMode: ReadWriteMany                  # ライブマイグレーションに必要です。
+networks: {}                               # コマンドラインで実行する場合だけ使用します。画面では、移行ごとに選択します。
+#  <移行元のポートグループ名>: <名前空間>/<ネットワーク名>
+
+# --- 移行元
+vcenterUrl: ""                             # vCenter の IP アドレスまたは FQDN です。画面での初回の初期値になります。
+vcenterUser: ""                            # vCenter のユーザー名です。画面での初回の初期値になります。
+vcenterInsecure: false                     # true にすると、証明書を検証しません。自己署名証明書の場合に使用します。
+stopWaitTimeoutMinutes: 720                # 移行元の停止を待機する上限です。超過すると、失敗として終了します。
+
+# --- OVA の格納先
+ovaDir: <OVA の格納先>                     # ツールを実行するサーバーからアクセスできるパスです。nfsServer と nfsPath が示す場所と同じ場所を指定してください。
+workDir: <エクスポートの作業領域>          # ovaDir との合計で、ディスクの使用量の約2倍の空き容量が必要です。
+nfsServer: <NFS サーバーのアドレス>        # 移行先のノードからアクセスできるアドレスです。
+nfsPath: <NFS で共有しているパス>
+
+# --- 変換
+v2vImage: quay.io/kubev2v/forklift-virt-v2v@sha256:283b66235edc3b3d0cfefa00941c35f4bca4704c24329e663fd081c770fa9d26   # virt-v2v 2.7.1 です。ダイジェストで固定します。タグだけの指定は受け付けません。
+convertTimeoutMinutes: 240                 # 超過すると、失敗として終了します。
+bootTimeoutMinutes: 15
+
+# --- Windows
+windowsStaticIPs: {}                       # Windows の固定 IP です。指定しない場合、移行後に失われます。
+#  "00:50:56:00:00:01": {ip: 192.0.2.10, prefix: 24, gateway: 192.0.2.1, dns: [192.0.2.53]}   # gateway と dns は省略できます。
+
+# --- 記録
+stateDir: <記録の格納先>                   # 移行ごとの記録、ログ、マニフェストを格納します。ホスト名や MAC アドレスを含みます。

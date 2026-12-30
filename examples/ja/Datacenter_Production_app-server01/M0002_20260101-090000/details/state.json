@@ -1,0 +1,815 @@
+{
+ "id": "M0002",
+ "tool": "vm-migrate v0.10.0",
+ "vcenter": "vcenter.example.com",
+ "srcId": "42000000-0000-0000-0000-00000000ab01",
+ "vm": "app-server01",
+ "path": "/Datacenter/vm/Production/app-server01",
+ "name": "app-server01",
+ "started": "2026-12-30T20:55:13",
+ "stages": {
+  "read": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "shutdown": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "export": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "ova": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "pvc": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "convert": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "manifest": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "start": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  },
+  "verify": {
+   "status": "completed",
+   "time": "2026-12-30T20:55:14",
+   "seconds": 0
+  }
+ },
+ "files": [
+  {
+   "what": {
+    "text": [
+     [
+      "Exported data",
+      {}
+     ]
+    ]
+   },
+   "path": "D:\\migration\\work\\app-server01"
+  },
+  {
+   "what": {
+    "text": [
+     [
+      "Incomplete OVA",
+      {}
+     ]
+    ]
+   },
+   "path": "D:\\migration\\app-server01.ova.partial"
+  },
+  {
+   "what": "OVA",
+   "path": "D:\\migration\\app-server01.ova"
+  }
+ ],
+ "objects": [
+  {
+   "kind": "Pod",
+   "name": "app-server01-vmspec",
+   "uid": "u11"
+  },
+  {
+   "kind": "PersistentVolumeClaim",
+   "name": "app-server01-disk0",
+   "uid": "u12"
+  },
+  {
+   "kind": "PersistentVolumeClaim",
+   "name": "app-server01-disk1",
+   "uid": "u13"
+  },
+  {
+   "kind": "PersistentVolumeClaim",
+   "name": "app-server01-disk2",
+   "uid": "u14"
+  },
+  {
+   "kind": "Pod",
+   "name": "app-server01-v2v",
+   "uid": "u15"
+  },
+  {
+   "kind": "VirtualMachine",
+   "name": "app-server01",
+   "uid": "u16"
+  }
+ ],
+ "vmCreated": true,
+ "reserve": 10146860236,
+ "target": {
+  "kubeContext": "example-context",
+  "namespace": "example-ns",
+  "storageClass": "harvester-longhorn",
+  "ovaDir": "D:\\migration",
+  "workDir": "D:\\migration\\work"
+ },
+ "networks": {
+  "VM Network": "example-ns/example-lan",
+  "dv-example-net2": "example-ns/example-net2"
+ },
+ "ovaBytes": 8192,
+ "evidence": {
+  "text": [
+   [
+    "the guest agent responded",
+    {}
+   ]
+  ]
+ },
+ "rows": [
+  [
+   "vm",
+   "domain.cpu",
+   {
+    "text": [
+     [
+      "CPU (total vCPUs)",
+      {}
+     ]
+    ]
+   },
+   "4",
+   "4",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.cpu.sockets",
+   {
+    "text": [
+     [
+      "CPU topology (sockets x cores)",
+      {}
+     ]
+    ]
+   },
+   "2×2",
+   "1×4",
+   true,
+   {
+    "text": [
+     [
+      "The total is the same. Consolidated into one socket",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "domain.resources.limits.cpu",
+   {
+    "text": [
+     [
+      "CPU limit",
+      {}
+     ]
+    ]
+   },
+   "4",
+   "4",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.memory.guest",
+   {
+    "text": [
+     [
+      "Memory",
+      {}
+     ]
+    ]
+   },
+   "8192 MiB",
+   "8192Mi",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.resources.limits.memory",
+   {
+    "text": [
+     [
+      "Memory limit",
+      {}
+     ]
+    ]
+   },
+   "8192 MiB",
+   "8192Mi",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.firmware.bootloader",
+   {
+    "text": [
+     [
+      "Firmware",
+      {}
+     ]
+    ]
+   },
+   "UEFI",
+   "UEFI",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "domain.firmware.bootloader.efi.secureBoot",
+   {
+    "text": [
+     [
+      "Secure Boot",
+      {}
+     ]
+    ]
+   },
+   {
+    "text": [
+     [
+      "Enabled",
+      {}
+     ]
+    ]
+   },
+   {
+    "text": [
+     [
+      "Enabled",
+      {}
+     ]
+    ]
+   },
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "devices.disks",
+   {
+    "text": [
+     [
+      "Number of disks",
+      {}
+     ]
+    ]
+   },
+   "3",
+   "3",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "volumes[0]",
+   {
+    "text": [
+     [
+      "Disk {i} location",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "[example-ds] sample/disk2.vmdk",
+   "PVC app-server01-disk0",
+   true,
+   {
+    "text": [
+     [
+      "The data was converted and written by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.disks[0].disk.bus",
+   {
+    "text": [
+     [
+      "Disk {i} bus",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "scsi controller 0",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "volumes[1]",
+   {
+    "text": [
+     [
+      "Disk {i} location",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "[example-ds] sample/disk0.vmdk",
+   "PVC app-server01-disk1",
+   true,
+   {
+    "text": [
+     [
+      "The data was converted and written by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.disks[1].disk.bus",
+   {
+    "text": [
+     [
+      "Disk {i} bus",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "scsi controller 1",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "volumes[2]",
+   {
+    "text": [
+     [
+      "Disk {i} location",
+      {
+       "i": 2
+      }
+     ]
+    ]
+   },
+   "[example-ds] sample/disk1.vmdk",
+   "PVC app-server01-disk2",
+   true,
+   {
+    "text": [
+     [
+      "The data was converted and written by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.disks[2].disk.bus",
+   {
+    "text": [
+     [
+      "Disk {i} bus",
+      {
+       "i": 2
+      }
+     ]
+    ]
+   },
+   "nvme controller 0",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces",
+   {
+    "text": [
+     [
+      "Number of NICs",
+      {}
+     ]
+    ]
+   },
+   "2",
+   "2",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "devices.interfaces[0].name",
+   {
+    "text": [
+     [
+      "NIC{i} name",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "",
+   "nic-0",
+   true,
+   {
+    "text": [
+     [
+      "As entered",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[0].macAddress",
+   {
+    "text": [
+     [
+      "NIC{i} MAC address",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "00:50:56:00:00:11",
+   "00:50:56:00:00:11",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "networks[0].multus.networkName",
+   {
+    "text": [
+     [
+      "NIC{i} network",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "VM Network",
+   "example-ns/example-lan",
+   true,
+   {
+    "text": [
+     [
+      "As entered in the network mapping",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[0].model",
+   {
+    "text": [
+     [
+      "NIC{i} model",
+      {
+       "i": 0
+      }
+     ]
+    ]
+   },
+   "",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[1].name",
+   {
+    "text": [
+     [
+      "NIC{i} name",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "",
+   "nic-1",
+   true,
+   {
+    "text": [
+     [
+      "As entered",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[1].macAddress",
+   {
+    "text": [
+     [
+      "NIC{i} MAC address",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "00:50:56:00:00:12",
+   "00:50:56:00:00:12",
+   true,
+   ""
+  ],
+  [
+   "vm",
+   "networks[1].multus.networkName",
+   {
+    "text": [
+     [
+      "NIC{i} network",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "dv-example-net2",
+   "example-ns/example-net2",
+   true,
+   {
+    "text": [
+     [
+      "As entered in the network mapping",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "vm",
+   "devices.interfaces[1].model",
+   {
+    "text": [
+     [
+      "NIC{i} model",
+      {
+       "i": 1
+      }
+     ]
+    ]
+   },
+   "",
+   "virtio",
+   true,
+   {
+    "text": [
+     [
+      "Matches the driver installed by virt-v2v",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "domain.firmware.uuid",
+   {
+    "text": [
+     [
+      "SMBIOS UUID",
+      {}
+     ]
+    ]
+   },
+   "",
+   "auto-uuid",
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "domain.firmware.serial",
+   {
+    "text": [
+     [
+      "Serial number",
+      {}
+     ]
+    ]
+   },
+   "",
+   "auto-serial",
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "domain.machine.type",
+   {
+    "text": [
+     [
+      "Machine type",
+      {}
+     ]
+    ]
+   },
+   "",
+   "q35",
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "auto",
+   "affinity.nodeAffinity",
+   {
+    "text": [
+     [
+      "Node selection (nodeAffinity)",
+      {}
+     ]
+    ]
+   },
+   "",
+   {
+    "text": [
+     "network.harvesterhci.io/mgmt"
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "Value added by the cluster",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "pvc",
+   "app-server01-disk0",
+   "PVC app-server01-disk0",
+   "40.0 GiB",
+   {
+    "text": [
+     [
+      "{capacity} bytes",
+      {
+       "capacity": 42949672960
+      }
+     ]
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "The capacity is not smaller than the source. No dependency on an image",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "pvc",
+   "app-server01-disk1",
+   "PVC app-server01-disk1",
+   "20.0 GiB",
+   {
+    "text": [
+     [
+      "{capacity} bytes",
+      {
+       "capacity": 21474836480
+      }
+     ]
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "The capacity is not smaller than the source. No dependency on an image",
+      {}
+     ]
+    ]
+   }
+  ],
+  [
+   "pvc",
+   "app-server01-disk2",
+   "PVC app-server01-disk2",
+   "5.5 GiB",
+   {
+    "text": [
+     [
+      "{capacity} bytes",
+      {
+       "capacity": 5905580032
+      }
+     ]
+    ]
+   },
+   true,
+   {
+    "text": [
+     [
+      "The capacity is not smaller than the source. No dependency on an image",
+      {}
+     ]
+    ]
+   }
+  ]
+ ],
+ "ended": "2026-12-30T20:55:14",
+ "cleaned": "2026-12-30T20:55:14"
+}

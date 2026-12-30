@@ -1,0 +1,95 @@
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 vCenter folders
+2026-12-30T20:55:10   /Datacenter/vm/Production   VMs: 3
+2026-12-30T20:55:10   /Datacenter/vm/Test         VMs: 1
+2026-12-30T20:55:10 Folder name (0 to return to the main menu): /Datacenter/vm/Production
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 VMs in /Datacenter/vm/Production
+2026-12-30T20:55:10   VM name        Power   Migration
+2026-12-30T20:55:10   app-server01   Off     -
+2026-12-30T20:55:10   db-server01    Off     -
+2026-12-30T20:55:10   web-server01   On      -
+2026-12-30T20:55:10 VM name (0 to return to the folder selection): db-server01
+2026-12-30T20:55:10 Source: /Datacenter/vm/Production/db-server01
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 Available StorageClasses
+2026-12-30T20:55:10   1  harvester-longhorn   driver.longhorn.io   ← value from setup
+2026-12-30T20:55:10   0  Return to the previous item
+2026-12-30T20:55:10 StorageClass number (Enter for 1): (Enter)
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 Port groups used by this VM (1)
+2026-12-30T20:55:10   1/1  VM Network   VLAN 10     NIC0 (00:50:56:00:00:01)
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 Available destination networks
+2026-12-30T20:55:10   1  example-ns/example-lan    VLAN 10
+2026-12-30T20:55:10   2  example-ns/example-net2   VLAN 20
+2026-12-30T20:55:10   0  Return to the previous item
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 1/1  Destination number for VM Network (VLAN 10): 1
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 NIC names at the destination (0 to return to the previous item)
+2026-12-30T20:55:10 Name of NIC0 (00:50:56:00:00:01, VM Network) (Enter for nic-0): (Enter)
+2026-12-30T20:55:10 vm-migrate > Migrate > Confirm
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 The migration will use these settings
+2026-12-30T20:55:10   Source        /Datacenter/vm/Production/db-server01 (powered off)
+2026-12-30T20:55:10   Destination   example-ns/db-server01, StorageClass harvester-longhorn
+2026-12-30T20:55:10   Networks      nic-0  VM Network (VLAN 10) -> example-ns/example-lan (VLAN 10)
+2026-12-30T20:55:10   Shutdown      Already powered off
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 Actions
+2026-12-30T20:55:10   yes  Start the migration with these settings
+2026-12-30T20:55:10   1    Select the source VM again
+2026-12-30T20:55:10   2    Select the StorageClass again
+2026-12-30T20:55:10   3    Select the networks again
+2026-12-30T20:55:10   4    Enter the NIC names again
+2026-12-30T20:55:10   0    Cancel and return to the main menu
+2026-12-30T20:55:10 yes or a number: yes
+2026-12-30T20:55:10 Migration started. ID M0001
+2026-12-30T20:55:10 To migrate other VMs at the same time, start vm-migrate.cmd again
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 [1/9] Read settings (0 s from start)
+2026-12-30T20:55:10   Source        /Datacenter/vm/Production/db-server01 (ubuntu64Guest, powered off)
+2026-12-30T20:55:10                 vCPUs: 1 (sockets: 1, cores per socket: 1), 1024 MiB, BIOS, disks 10.0 GiB
+2026-12-30T20:55:10   Destination   example-ns/db-server01, StorageClass harvester-longhorn
+2026-12-30T20:55:10   NIC0          00:50:56:00:00:01  VM Network -> example-ns/example-lan (nic-0)
+2026-12-30T20:55:10   Free space    D:\migration\work 412.0 GiB (up to 6.3 GiB needed, based on 3.0 GiB used in the datastore)
+2026-12-30T20:55:10   Result: this VM can be migrated
+2026-12-30T20:55:10   Created the VM definition with a function of vm-import-controller (the temporary pod was deleted)
+2026-12-30T20:55:10   Done (0 s)
+2026-12-30T20:55:10 [2/9] Shutdown (0 s from start)
+2026-12-30T20:55:10   The VM is powered off
+2026-12-30T20:55:10   Done (0 s)
+2026-12-30T20:55:10 [3/9] OVF export (0 s from start)
+2026-12-30T20:55:10   0 s elapsed, 0.0 GiB (up to 3.1 GiB)
+2026-12-30T20:55:10   Exported data  D:\migration\work\db-server01 (0.0 GiB)
+2026-12-30T20:55:10   Done (0 s)
+2026-12-30T20:55:10 [4/9] Create OVA (0 s from start)
+2026-12-30T20:55:10   0 s elapsed, 0 GiB
+2026-12-30T20:55:10   OVA  D:\migration\db-server01.ova (0.0 GiB)
+2026-12-30T20:55:10   Done (0 s)
+2026-12-30T20:55:10 [5/9] Create PVCs (0 s from start)
+2026-12-30T20:55:10   Created  db-server01-disk0 (10.0 GiB, harvester-longhorn)
+2026-12-30T20:55:10   Done (0 s)
+2026-12-30T20:55:10 [6/9] virt-v2v conversion (0 s from start)
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 The migration failed: 6/9 virt-v2v conversion
+2026-12-30T20:55:10 
+2026-12-30T20:55:10 What happened
+2026-12-30T20:55:10   An error occurred while converting the disks
+2026-12-30T20:55:10   virt-v2v: error: sample
+2026-12-30T20:55:10   V2V_RC=1
+2026-12-30T20:55:10 Current state
+2026-12-30T20:55:10   Source VM        Powered off. Its data and settings were not changed
+2026-12-30T20:55:10                    To use it again, an administrator starts it in vCenter
+2026-12-30T20:55:10   Destination VM   Not created
+2026-12-30T20:55:10   Remaining data   Exported data, OVA, Incomplete disk, Conversion pod
+2026-12-30T20:55:10 What to do next
+2026-12-30T20:55:10   1. Fix the cause. Check the following for this stage:
+2026-12-30T20:55:10      - The OS is not supported by the conversion
+2026-12-30T20:55:10      - BitLocker or fast startup is enabled in Windows
+2026-12-30T20:55:10      - The nodes cannot reach NFS on the migration server, or a node is short of memory
+2026-12-30T20:55:10      If you cannot find the cause, check 3_run.log and the logs in "details" in this folder:
+2026-12-30T20:55:10      D:\vm-migrate\results\Datacenter_Production_db-server01\M0001_20260101-090000
+2026-12-30T20:55:10   2. Run "Clean up (failed)"
+2026-12-30T20:55:10   3. Run "Migrate". It starts again from the beginning

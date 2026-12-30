@@ -1,0 +1,42 @@
+# 説明：同じフォルダの README.ja.md の「2. 手順」　文書の一覧：1つ上のフォルダの README.ja.md
+# 試験環境の設定ファイルのひな型です。config.yaml という名前でコピーし、値を環境に合わせて変更してください。
+# パスワードは記載しないでください。実行時に画面で入力します。
+language: ja                                     # 画面表示の言語。en または ja
+insecure: true                                   # vCenter が自己署名証明書を使用している場合は true にします。
+datastore: datastore1                            # VM を格納するデータストアです。
+resourcePool: /Datacenter/host/192.0.2.11/Resources   # クラスターの場合は /Datacenter/host/<クラスター名>/Resources を指定します。
+folder: /Datacenter/vm                           # VM のフォルダです。
+ubuntuOva: ./ubuntu-24.04-server-cloudimg-amd64.ova    # 作業用 PC 上のファイルです。
+windowsIso: iso/SERVER_EVAL_x64FRE_en-us.iso     # データストア上のパスです。
+
+# ip には、dhcp または「IP アドレス/プレフィックス長」を指定します。省略した場合は dhcp です。
+vms:
+  - name: sample-linux                           # 移行元のサンプル VM。Ubuntu 24.04
+    os: linux
+    network: VM Network
+    ip: 192.0.2.31/24
+    gateway: 192.0.2.1
+    dns: [192.0.2.53]
+    dataDiskGiB: 5                               # 2台目のディスクです。省略できます。
+
+  - name: sample-windows                         # 移行元のサンプル VM。Windows Server 2022
+    os: windows
+    network: VM Network
+    timeZone: "Tokyo Standard Time"              # Windows のタイムゾーン ID です。tzutil /l で確認できます。省略した場合は UTC です。
+    firmware: efi                                # efi または bios を指定します。
+    ip: 192.0.2.32/24
+    gateway: 192.0.2.1
+    dns: [192.0.2.53]
+
+  - name: migration01                            # 移行サーバー。Windows Server 2022
+    os: windows
+    network: VM Network
+    timeZone: "Tokyo Standard Time"              # 移行対象の Windows と同じタイムゾーンを指定します。
+    cpu: 4
+    memoryMiB: 8192
+    diskGiB: 60
+    dataDiskGiB: 100                             # D ドライブです。移行する VM の使用量の約2倍を指定します。
+    ip: 192.0.2.20/24
+    gateway: 192.0.2.1
+    dns: [192.0.2.53]
+    remoteDesktop: true

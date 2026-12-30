@@ -1,0 +1,18 @@
+{"id": "7fa7ec34", "start": "2026-12-30T20:55:10", "command": "govc vm.info -json /Datacenter/vm/Production/db-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "7fa7ec34", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "88f33ff6", "start": "2026-12-30T20:55:10", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "88f33ff6", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "352547d8", "start": "2026-12-30T20:55:10", "command": "kubectl exec -i db-server01-vmspec -n example-ns -- /tmp/harvester-vmspec", "class": "read", "kind": "Read: VM configuration (a function of vm-import-controller connects from a temporary pod at the destination)"}
+{"id": "352547d8", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "b576927b", "start": "2026-12-30T20:55:10", "command": "govc vm.info -json /Datacenter/vm/Production/db-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "b576927b", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "4bc088cb", "start": "2026-12-30T20:55:10", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "4bc088cb", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "6c051580", "start": "2026-12-30T20:55:10", "command": "govc export.ovf -sha 256 -name db-server01 -vm /Datacenter/vm/Production/db-server01 D:\\migration\\work\\db-server01", "class": "export", "kind": "Export: read the disks of a powered-off VM"}
+{"id": "6c051580", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "37a14ee6", "start": "2026-12-30T20:55:10", "command": "govc vm.info -json /Datacenter/vm/Production/db-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "37a14ee6", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "d698d577", "start": "2026-12-30T20:55:10", "command": "govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk", "class": "read", "kind": "Read: size of disk files"}
+{"id": "d698d577", "end": "2026-12-30T20:55:10", "result": "succeeded"}
+{"id": "ce2af995", "start": "2026-12-30T20:55:10", "command": "govc vm.info -json /Datacenter/vm/Production/db-server01", "class": "read", "kind": "Read: VM configuration and power state"}
+{"id": "ce2af995", "end": "2026-12-30T20:55:10", "result": "succeeded"}

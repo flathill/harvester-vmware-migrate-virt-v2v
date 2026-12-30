@@ -1,0 +1,67 @@
+2026-12-30T20:55:11  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/app-server01
+2026-12-30T20:55:11  Succeeded     0 s  govc find / -type DistributedVirtualPortgroup
+2026-12-30T20:55:11  Succeeded     0 s  govc object.collect -s /DC/network/dv-example-net2 key
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get settings.harvesterhci.io server-version --ignore-not-found -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get namespace example-ns --ignore-not-found -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get storageclass -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get network-attachment-definitions.k8s.cni.cncf.io example-lan --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get nodes -l network.harvesterhci.io/mgmt=true -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get network-attachment-definitions.k8s.cni.cncf.io example-net2 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get persistentvolumeclaim app-server01-disk0 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get persistentvolumeclaim app-server01-disk1 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get persistentvolumeclaim app-server01-disk2 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get pod app-server01-v2v --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get pod app-server01-vmspec --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get virtualmachines.kubevirt.io -A -o json
+2026-12-30T20:55:11  Succeeded  Ran the same command 1 more times (last time shown)  kubectl get nodes -l network.harvesterhci.io/mgmt=true -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl create -f - -o json (Pod app-server01-vmspec)
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get pod app-server01-vmspec --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl exec -i app-server01-vmspec -n example-ns -- /tmp/harvester-vmspec
+2026-12-30T20:55:11  Succeeded     0 s  kubectl delete pod app-server01-vmspec -n example-ns --ignore-not-found --grace-period=1
+2026-12-30T20:55:11  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/app-server01
+2026-12-30T20:55:11  Succeeded     0 s  govc find / -type DistributedVirtualPortgroup
+2026-12-30T20:55:11  Succeeded     0 s  govc object.collect -s /DC/network/dv-example-net2 key
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk
+2026-12-30T20:55:11  Started           govc export.ovf -sha 256 -name app-server01 -vm /Datacenter/vm/Production/app-server01 D:\migration\work\app-server01
+2026-12-30T20:55:11  Succeeded     0 s  govc export.ovf -sha 256 -name app-server01 -vm /Datacenter/vm/Production/app-server01 D:\migration\work\app-server01
+2026-12-30T20:55:11  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/app-server01
+2026-12-30T20:55:11  Succeeded     0 s  govc find / -type DistributedVirtualPortgroup
+2026-12-30T20:55:11  Succeeded     0 s  govc object.collect -s /DC/network/dv-example-net2 key
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk
+2026-12-30T20:55:11  Started           tar -C D:\migration\work\app-server01\app-server01 -cf D:\migration\app-server01.ova.partial app-server01.ovf app-server01.mf app-server01-disk-0.vmdk app-server01-disk-1.vmdk app-server01-disk-2.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  tar -C D:\migration\work\app-server01\app-server01 -cf D:\migration\app-server01.ova.partial app-server01.ovf app-server01.mf app-server01-disk-0.vmdk app-server01-disk-1.vmdk app-server01-disk-2.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  kubectl create -f - -o json (PersistentVolumeClaim app-server01-disk0)
+2026-12-30T20:55:11  Succeeded     0 s  kubectl create -f - -o json (PersistentVolumeClaim app-server01-disk1)
+2026-12-30T20:55:11  Succeeded     0 s  kubectl create -f - -o json (PersistentVolumeClaim app-server01-disk2)
+2026-12-30T20:55:11  Succeeded     0 s  kubectl create -f - -o json (Pod app-server01-v2v)
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get pod app-server01-v2v --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl logs app-server01-v2v -n example-ns
+2026-12-30T20:55:11  Succeeded     0 s  kubectl delete pod app-server01-v2v -n example-ns --ignore-not-found
+2026-12-30T20:55:11  Succeeded     0 s  govc vm.info -json /Datacenter/vm/Production/app-server01
+2026-12-30T20:55:11  Succeeded     0 s  govc find / -type DistributedVirtualPortgroup
+2026-12-30T20:55:11  Succeeded     0 s  govc object.collect -s /DC/network/dv-example-net2 key
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk2.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk0.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  govc datastore.ls -l -json -ds example-ds sample/disk1.vmdk
+2026-12-30T20:55:11  Succeeded     0 s  kubectl create -f - -o json (VirtualMachine app-server01)
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get virtualmachineinstances.kubevirt.io app-server01 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get virtualmachines.kubevirt.io app-server01 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get virtualmachines.kubevirt.io app-server01 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get network-attachment-definitions.k8s.cni.cncf.io example-lan --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get network-attachment-definitions.k8s.cni.cncf.io example-net2 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get persistentvolumeclaim app-server01-disk0 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get persistentvolumeclaim app-server01-disk1 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get persistentvolumeclaim app-server01-disk2 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded     0 s  kubectl get virtualmachineinstances.kubevirt.io app-server01 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded  Ran the same command 1 more times (last time shown)  kubectl get virtualmachines.kubevirt.io app-server01 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded  Ran the same command 1 more times (last time shown)  kubectl get persistentvolumeclaim app-server01-disk0 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded  Ran the same command 1 more times (last time shown)  kubectl get persistentvolumeclaim app-server01-disk1 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:11  Succeeded  Ran the same command 1 more times (last time shown)  kubectl get persistentvolumeclaim app-server01-disk2 --ignore-not-found -n example-ns -o json
+2026-12-30T20:55:12  Succeeded     0 s  kubectl get pods,persistentvolumeclaims,virtualmachines.kubevirt.io -n example-ns -o json

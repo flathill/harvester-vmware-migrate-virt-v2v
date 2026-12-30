@@ -1,0 +1,42 @@
+# Described in: "2. Steps" in README.md in this folder. All documents: README.md in the parent folder
+# Settings template for the test environment. Copy it as config.yaml and change the values for your environment.
+# Do not write passwords here. They are entered at run time.
+language: en                                     # Language of the messages: en or ja.
+insecure: true                                   # true if vCenter uses a self-signed certificate.
+datastore: datastore1                            # Datastore for the VMs.
+resourcePool: /Datacenter/host/192.0.2.11/Resources   # For a cluster, use /Datacenter/host/<cluster name>/Resources.
+folder: /Datacenter/vm                           # VM folder.
+ubuntuOva: ./ubuntu-24.04-server-cloudimg-amd64.ova    # File on the workstation.
+windowsIso: iso/SERVER_EVAL_x64FRE_en-us.iso     # Path on the datastore.
+
+# ip is dhcp or "address/prefix length". The default is dhcp.
+vms:
+  - name: sample-linux                           # Sample source VM, Ubuntu 24.04
+    os: linux
+    network: VM Network
+    ip: 192.0.2.31/24
+    gateway: 192.0.2.1
+    dns: [192.0.2.53]
+    dataDiskGiB: 5                               # Second disk. Optional.
+
+  - name: sample-windows                         # Sample source VM, Windows Server 2022
+    os: windows
+    network: VM Network
+    timeZone: UTC                                # Windows time zone ID, as listed by "tzutil /l". The default is UTC.
+    firmware: efi                                # efi or bios.
+    ip: 192.0.2.32/24
+    gateway: 192.0.2.1
+    dns: [192.0.2.53]
+
+  - name: migration01                            # Migration server, Windows Server 2022
+    os: windows
+    network: VM Network
+    timeZone: UTC                                # Same time zone as the Windows VMs to migrate.
+    cpu: 4
+    memoryMiB: 8192
+    diskGiB: 60
+    dataDiskGiB: 100                             # D: drive. About twice the used disk space of the VMs to migrate.
+    ip: 192.0.2.20/24
+    gateway: 192.0.2.1
+    dns: [192.0.2.53]
+    remoteDesktop: true
