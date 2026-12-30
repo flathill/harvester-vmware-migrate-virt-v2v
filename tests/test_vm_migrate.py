@@ -192,6 +192,12 @@ def dummy_part(d):
     return p
 
 
+REAL_USAGE = shutil.disk_usage
+def disk_usage(p):
+    """空き容量を固定する。テストの結果を、実行するコンピューターの空き容量に依存させないため"""
+    return REAL_USAGE(p)._replace(free=500 * 2 ** 30)
+
+
 class Base(unittest.TestCase):
     L = "sample-linux-bios"; P = "/DC/vm/folder/sample-linux-bios"
 
@@ -203,7 +209,7 @@ class Base(unittest.TestCase):
         self.c = c; self.write_cfg(); self.stop = os.path.join(self.d, "allow-stop"); os.mkdir(self.stop); self.patch(config, "server_offset", lambda: 32400)
         env = {"GOVC_URL": f"https://dummy-user:{SECRET}@vcenter.example/sdk", "GOVC_USERNAME": "dummy-user", "GOVC_PASSWORD": SECRET, "GOVC_DEBUG": "1", "VMOVA_STOP": self.stop, "VMOVA_LANGUAGE": LANGUAGE}
         old = {k: os.environ.get(k) for k in env}; os.environ.update(env); self.addCleanup(lambda: [os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v) for k, v in old.items()])
-        self.real_server = envcheck.server
+        self.real_server = envcheck.server; self.patch(shutil, "disk_usage", disk_usage)
         self.patch(C, "SLEEP", lambda s: None); self.patch(C, "interactive", lambda: False)
         self.part = dummy_part(self.d); self.patch(versions, "__file__", os.path.join(self.part, "versions.py")); self.patch(versions, "SHA256", hashlib.sha256(b"dummy").hexdigest())
         self.patch(console, "SHARED", None); self.addCleanup(console.end)
@@ -757,7 +763,7 @@ class ログと保管(Base):
 # ---- 複数のプロセスでのテスト ----
 def child(q):
     """子プロセス側の処理。q：実行内容"""
-    c = config.load_config(q["cfg"]); messages.use(c["language"]); C.interactive = lambda: False; C.SLEEP = lambda s: time.sleep(0.01); versions.__file__ = os.path.join(q["part"], "versions.py"); versions.SHA256 = hashlib.sha256(b"dummy").hexdigest(); os.environ.update(GOVC_URL=q.get("vc", "vcenter.example"), GOVC_USERNAME="dummy-user", GOVC_PASSWORD=SECRET, VMOVA_STOP=q["part"])
+    c = config.load_config(q["cfg"]); messages.use(c["language"]); C.interactive = lambda: False; C.SLEEP = lambda s: time.sleep(0.01); shutil.disk_usage = disk_usage; versions.__file__ = os.path.join(q["part"], "versions.py"); versions.SHA256 = hashlib.sha256(b"dummy").hexdigest(); os.environ.update(GOVC_URL=q.get("vc", "vcenter.example"), GOVC_USERNAME="dummy-user", GOVC_PASSWORD=SECRET, VMOVA_STOP=q["part"])
     ready, hold = q.get("ready"), q.get("hold")
     def wait():
         if ready: open(ready, "w").close()
