@@ -62,7 +62,7 @@ To build a new environment, follow the product documentation of Broadcom. You pr
 
 ### Step 2: Harvester
 
-1. Get the ISO image. For v1.8.2, see the [GitHub release page](https://github.com/harvester/harvester/releases/tag/v1.8.2). For v1.9.1, see the [SUSE download page](https://scc.suse.com/rancher-docs/rancherprime/latest/en/suse-virtualization/suse-virtualization-downloads.html).
+1. Get the ISO image from the GitHub release page for [v1.8.2](https://github.com/harvester/harvester/releases/tag/v1.8.2) or [v1.9.1](https://github.com/harvester/harvester/releases/tag/v1.9.1).
 2. Start the server from the ISO image, and install Harvester with the following values. You can use the defaults for other items.
 
    | Item | What to enter |

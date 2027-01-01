@@ -62,7 +62,7 @@ IP アドレスは、VM 3台と、Harvester のノードおよび VIP のため�
 
 ### 手順2　Harvester
 
-1. ISO を入手します。v1.8.2 は [GitHub のリリースページ](https://github.com/harvester/harvester/releases/tag/v1.8.2)、v1.9.1 は [SUSE のダウンロードページ](https://scc.suse.com/rancher-docs/rancherprime/latest/en/suse-virtualization/suse-virtualization-downloads.html)を参照してください。
+1. GitHub のリリースページから ISO を入手します。[v1.8.2](https://github.com/harvester/harvester/releases/tag/v1.8.2) と [v1.9.1](https://github.com/harvester/harvester/releases/tag/v1.9.1) のどちらかを使用してください。
 2. サーバーを ISO から起動し、次の値を入力してインストールします。その他の項目は初期値を使用できます。
 
    | 項目 | 入力内容 |
